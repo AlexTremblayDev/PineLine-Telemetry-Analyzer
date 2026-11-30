@@ -106,33 +106,13 @@ class TelemetrySession:
                 startIndex = self.times.index(currentIncident.startTime)
                 endIndex = self.times.index(currentIncident.endTime)
                 incidents.append(currentIncident)
-
-                # Previous slide detection implementation (currently disabled).
-                # difference of 1 and timeframe of 0.2 seconds is being used as a PLACEHOLDER
-                #detectingSlide = False
-                #for j in range(startIndex, endIndex):
-                #    if abs(self.lateralAccelerations[int(j)] - (self.velocityx[int(j)] * self.yawRates[int(j)])) > 1 and not detectingSlide:
-                #        detectingSlide = True
-                #        startSlideTime = self.times[j]
-                #    elif abs(self.lateralAccelerations[int(j)] - (self.velocityx[int(j)] * self.yawRates[int(j)])) < 1 and detectingSlide:
-                #        detectingSlide = False
-                #        endSlideTime = self.times[j]
-                #        if endSlideTime - startSlideTime > 0.2:
-                #            currentIncident = slideIncident(maxSlipAngle=max(abs(self.slipAngles[startIndex:endIndex])), 
-                #                                            startTime=startSlideTime, endTime=endSlideTime, 
-                #                                            lapDistPercent=currentIncident.lapDistPercent, 
-                #                                            lapNumber=currentIncident.lapNumber)
                 currentIncident = None
 
             x += 1
-        self.detectSlideIncidents(incidents)
+        self.analyzeIncidents(incidents)
         return incidents
 
-    def getAllIncidents(self):
-        """Placeholder for retrieving all detected incidents."""
-        return
-
-    def detectSlideIncidents(self, incidentList):
+    def analyzeIncidents(self, incidentList):
         """
         Identify potential slides using lateral acceleration disparities.
 
@@ -178,36 +158,32 @@ class TelemetrySession:
                             lapNumber=incident.lapNumber
                         )
                         break
-
-    def diagnoseIncidents(self, incidentList):
-        """Placeholder for further analysis and diagnosis of detected incidents."""
-        incidents = incidentList
-
-        for incident in incidents:
-            # Locate the incident's start and end positions in the telemetry data.
-            startIndex = self.times.index(incident.startTime)
-            endIndex = self.times.index(incident.endTime)
-
-        inTurn = False
-        '''Check if at any point in incident, delta is negative.
-        If yes, check if delta is positive after peak throttle.
-        Classify incident as possible late brake incident.'''
-        for i in range(startIndex - 60, endIndex, 1):
-            if self.LapDeltaToOptimalLap_DDs[i] < 0 and self.brakes[i] > 0 and inTurn == False:
-                inTurn = True
-                peakThrottle = {
-                    "value":[],
-                    "index":[]
-                }
-                for j in range(startIndex, endIndex, 1):
-                    if self.throttles[j] > peakThrottle["value"]:
-                        peakThrottle["value"] = self.throttles[j]
-                        peakThrottle["index"] = j
-
-                if self.LapDeltaToOptimalLap_DDs[peakThrottle["index"]] > 0.075:
-                    incident = lateBrakeIncident()
-
-
-    
-
-   # def isInSlipAngle(self):
+                incidents = incidentList
+                for incident in incidents:
+                    # Locate the incident's start and end positions in the telemetry data.
+                    startIndex = self.times.index(incident.startTime)
+                    endIndex = self.times.index(incident.endTime)
+                
+                    inTurn = False
+                    '''Check if at any point in incident, delta is negative.
+                    If yes, check if delta is positive after peak throttle.
+                    Classify incident as possible late brake incident.'''
+                    for i in range(startIndex - 60, endIndex, 1):
+                        if self.LapDeltaToOptimalLap_DDs[i] < 0 and self.brakes[i] > 0 and inTurn == False:
+                            inTurn = True
+                            peakThrottle = {
+                                "value":0,
+                                "index":0
+                            }
+                            for j in range(startIndex, endIndex, 1):
+                                if self.throttles[j] > peakThrottle.get("value"):
+                                    peakThrottle["value"] = self.throttles[j]
+                                    peakThrottle["index"] = j
+                
+                            if self.LapDeltaToOptimalLap_DDs[peakThrottle["index"]] > 0.075:
+                                incident = lateBrakeIncident(
+                                    startTime=incident.startTime,
+                                    endTime=incident.endTime,
+                                    lapDistPercent=incident.lapDistPercent,
+                                    lapNumber=incident.lapNumber
+                                    )
