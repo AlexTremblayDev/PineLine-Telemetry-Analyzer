@@ -149,6 +149,9 @@ def select_graph_type():
     elif selected == 4:
         graph.graphLateralAccelerationDisparities(ax)
 
+    elif selected == 5:
+        graph.graphLapDelta(ax)
+
     # Restore the previous time range and rescale the y-axis.
     if keepZoom:
         ax.set_xlim(oldXLim)
@@ -316,6 +319,9 @@ def resetGraph():
 
     elif selected == 4:
         graph.graphLateralAccelerationDisparities(ax)
+
+    elif selected == 5:
+        graph.graphLapDelta(ax)
 
     global highlightedRegion
 

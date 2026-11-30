@@ -14,13 +14,19 @@ class Incident:
         self.lapNumber = lapNumber
 
     def toString(self):
-        """Return a formatted description of the incident and its lap position."""
+        location = (
+            f"Lap {self.lapNumber}, "
+            f"{self.lapDistPercent * 100:.2f}%"
+        )
+
         if isinstance(self, slideIncident):
-            return "Slide: Lap " + str(self.lapNumber) + ", " + str(round(self.lapDistPercent * 100, 2)) + "%"
+            return f"Slide: {location}"
+
         elif isinstance(self, lateBrakeIncident):
-            return "Braked late: Lap " + str(self.lapNumber) + ", " + str(round(self.lapDistPercent * 100, 2)) + "%"
+            return f"Possible late braking: {location}"
+
         else:
-            return "Lap " + str(self.lapNumber) + ", " + str(round(self.lapDistPercent * 100, 2)) + "%"
+            return f"Unclassified: {location}"
 
 
 class slideIncident(Incident):

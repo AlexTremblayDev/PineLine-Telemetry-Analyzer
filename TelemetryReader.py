@@ -41,5 +41,6 @@ class TelemetryReader:
         session.lapDistCompleteds = ibt.get_all("LapDistPct")
         session.LapDeltaToOptimalLaps = ibt.get_all("LapDeltaToOptimalLap")
         session.LapDeltaToOptimalLap_DDs = ibt.get_all("LapDeltaToOptimalLap_DD")
+        session.LapDeltaToOptimalLap_OKs = ibt.get_all("LapDeltaToOptimalLap_OK")
 
         return session

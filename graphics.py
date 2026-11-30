@@ -101,3 +101,29 @@ class TelemetryGraph:
         ax.set_ylabel("Lateral Acceleration Disparity")
         ax.set_title("Lateral Acceleration Disparity")
         ax.grid(True)
+
+    def graphLapDelta(self, ax):
+        """Graph accumulated time delta against the optimal lap."""
+
+        ax.clear()
+
+        ax.plot(
+            self.session.times,
+            self.session.LapDeltaToOptimalLaps,
+            label="Optimal Lap Delta"
+        )
+
+        ax.axhline(
+            y=0,
+            color="black",
+            linestyle="--",
+            alpha=0.5
+        )
+
+        self.addLapLines(ax)
+
+        ax.set_xlabel("Time (s)")
+        ax.set_ylabel("Time Delta (s)")
+        ax.set_title("Lap Time Delta")
+        ax.legend()
+        ax.grid(True)
