@@ -348,7 +348,8 @@ graph_types = {
     "Pedals": 1,
     "Steering wheel angle": 2,
     "Slip angle": 3,
-    "LatAccel Disparities": 4
+    "LatAccel Disparities": 4,
+    "Lap Time Delta": 5
 }
 
 
