@@ -3,6 +3,7 @@ import math
 import numpy as np
 from Incident import Incident
 from Incident import slideIncident
+from Incident import lateBrakeIncident
 
 
 class TelemetrySession:
@@ -178,15 +179,35 @@ class TelemetrySession:
                         )
                         break
 
-    def diagnoseIncidents(self):
+    def diagnoseIncidents(self, incidentList):
         """Placeholder for further analysis and diagnosis of detected incidents."""
-        incidents = self.detectIncidents()
+        incidents = incidentList
 
         for incident in incidents:
             # Locate the incident's start and end positions in the telemetry data.
             startIndex = self.times.index(incident.startTime)
             endIndex = self.times.index(incident.endTime)
 
-            
+        inTurn = False
+        '''Check if at any point in incident, delta is negative.
+        If yes, check if delta is positive after peak throttle.
+        Classify incident as possible late brake incident.'''
+        for i in range(startIndex - 60, endIndex, 1):
+            if self.LapDeltaToOptimalLap_DDs[i] < 0 and self.brakes[i] > 0 and inTurn == False:
+                inTurn = True
+                peakThrottle = {
+                    "value":[],
+                    "index":[]
+                }
+                for j in range(startIndex, endIndex, 1):
+                    if self.throttles[j] > peakThrottle["value"]:
+                        peakThrottle["value"] = self.throttles[j]
+                        peakThrottle["index"] = j
+
+                if self.LapDeltaToOptimalLap_DDs[peakThrottle["index"]] > 0.075:
+                    incident = lateBrakeIncident()
+
+
+    
 
    # def isInSlipAngle(self):

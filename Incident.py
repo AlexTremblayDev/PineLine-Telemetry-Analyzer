@@ -17,6 +17,8 @@ class Incident:
         """Return a formatted description of the incident and its lap position."""
         if isinstance(self, slideIncident):
             return "Slide: Lap " + str(self.lapNumber) + ", " + str(round(self.lapDistPercent * 100, 2)) + "%"
+        elif isinstance(self, lateBrakeIncident):
+            return "Braked late: Lap " + str(self.lapNumber) + ", " + str(round(self.lapDistPercent * 100, 2)) + "%"
         else:
             return "Lap " + str(self.lapNumber) + ", " + str(round(self.lapDistPercent * 100, 2)) + "%"
 
@@ -44,3 +46,8 @@ class wheelLockIncident(Incident):
         """Initialize a wheel lock incident with its start and end times."""
         super().__init__(startTime, endTime)
         self.severity = 0
+
+class lateBrakeIncident(Incident):
+    # TODO: Add number of meters late variable to class
+    def __init__(self, startTime, endTime, lapDistPercent, lapNumber):
+        super().__init__(startTime, lapDistPercent, lapNumber, endTime)

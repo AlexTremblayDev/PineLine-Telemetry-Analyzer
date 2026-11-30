@@ -1,15 +1,4 @@
 {
-    "version": "0.1.0",
-    "tasks": [
-        {
-            "label": "Build Executable",
-            "type": "shell",
-            "command": "pyinstaller --onefile --windowed gui.py",
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
-            "problemMatcher": []
-        }
-    ]
+    "version": "2.0.0",
+    "tasks": []
 }
