@@ -1,13 +1,43 @@
-
 # Python cache files
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-# Telemetry recordings
-data/
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build and distribution files
+build/
+dist/
+*.egg-info/
+*.spec
+
+# iRacing telemetry recordings
 *.ibt
 
-# macOS files
+# Generated data and logs
+logs/
+*.log
+output/
+exports/
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.local
+
+# Operating system files
 .DS_Store
+Thumbs.db
+desktop.ini
 
-
+# Testing and code analysis cache
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
