@@ -1,18 +1,16 @@
 # Python cache files
 __pycache__/
 *.py[cod]
-*$py.class
 
 # Virtual environments
 .venv/
 venv/
 env/
 
-# Build and distribution files
+# PyInstaller build files
 build/
 dist/
-*.egg-info/
-*.spec
+*.exe
 
 # iRacing telemetry recordings
 *.ibt
@@ -23,7 +21,7 @@ logs/
 output/
 exports/
 
-# IDE and editor settings
+# IDE settings
 .vscode/
 .idea/
 
@@ -36,8 +34,7 @@ exports/
 Thumbs.db
 desktop.ini
 
-# Testing and code analysis cache
+# Testing cache
 .pytest_cache/
 .mypy_cache/
 .coverage
-htmlcov/

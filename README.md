@@ -1,6 +1,6 @@
-# iRacing Telemetry Analysis Project
+# PineLine Telemetry Analyzer
 
-A Python desktop application for analyzing recorded iRacing telemetry and identifying potential opportunities to improve driver performance. The project combines telemetry processing, vehicle dynamics, interactive visualization, and experimental incident classification to help drivers understand where and why lap time may be lost.
+PineLine Telemetry Analyzer is a Python desktop application for analyzing recorded iRacing telemetry and identifying potential opportunities to improve driver performance. The project combines telemetry processing, vehicle dynamics, interactive visualization, and experimental incident classification to help drivers understand where and why lap time may be lost.
 
 **Status:** Active development — incident detection algorithms are experimental.
 
@@ -63,11 +63,11 @@ This pattern does not independently establish that the driver braked too late. R
 
 ### Setup
 
-Clone the repository:
+Clone the repository (the URL below assumes the GitHub repository has been renamed to `PineLine-Telemetry-Analyzer`):
 
 ```bash
-git clone https://github.com/AlexTremblayDev/iRacing-Telemetry-Analysis-Project.git
-cd iRacing-Telemetry-Analysis-Project
+git clone https://github.com/AlexTremblayDev/PineLine-Telemetry-Analyzer.git
+cd PineLine-Telemetry-Analyzer
 ```
 
 Install the Python dependencies:
@@ -83,6 +83,28 @@ python gui.py
 ```
 
 On Windows, use `py` instead of `python` if necessary.
+
+### Build a Windows executable
+
+With `gui.py` and `PineLineIcon.ico` in the project directory, install PyInstaller and build the application from PowerShell:
+
+```powershell
+py -m pip install pyinstaller
+py -m PyInstaller --onefile --windowed --name "PineLine Telemetry Analyzer" --icon "PineLineIcon.ico" --add-data "PineLineIcon.ico;." gui.py
+```
+
+The resulting executable is written to `dist/PineLine Telemetry Analyzer.exe`. Test the executable with a telemetry recording before publishing it to GitHub Releases. If you use a packaged version, you do not normally need to install Python separately.
+
+To use the bundled icon at runtime, resolve its path relative to `gui.py` rather than the current working directory:
+
+```python
+from pathlib import Path
+
+homeWindow.title("PineLine Telemetry Analyzer")
+homeWindow.iconbitmap(str(Path(__file__).resolve().parent / "PineLineIcon.ico"))
+```
+
+This assumes the Tkinter root window is named `homeWindow` and the icon is bundled at the application root.
 
 ## Usage
 
@@ -117,8 +139,9 @@ The application separates file loading, session-level calculations, incident rep
 | `gui.py` | Application entry point, graphical interface, and graph interaction |
 | `TelemetryReader.py` | Reads and extracts data from iRacing telemetry files |
 | `TelemetrySession.py` | Stores session data and performs telemetry analysis |
-| `graphics.py` | Generates telemetry visualizations |
+| `TelemetryGraph.py` or the current graph module | Generates telemetry visualizations |
 | `Incident.py` | Defines incident objects and specialized incident types |
+| `PineLineIcon.ico` | Maine-inspired application icon |
 | `.gitignore` | Excludes local environments, telemetry recordings, and generated files |
 
 ## Technologies Used
@@ -153,6 +176,8 @@ The application separates file loading, session-level calculations, incident rep
 - [ ] Improve the user interface and session analysis workflow.
 
 ## Project Motivation
+
+The PineLine name and pine-tree-and-star icon are inspired by Maine, with a reference to the racing line.
 
 My long-term goal is to work in motorsport as a data analyst or telemetry engineer, helping racing teams understand vehicle performance and improve their competitiveness. I developed this project to gain practical experience in software engineering, numerical analysis, data visualization, and the interpretation of racing telemetry.
 
