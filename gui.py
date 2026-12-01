@@ -1,4 +1,5 @@
 
+import sys
 import tkinter as tk
 from tkinter import filedialog
 from tkinter import *
@@ -11,14 +12,15 @@ from matplotlib.backends.backend_tkagg import (
 
 from TelemetryReader import TelemetryReader
 from graphics import TelemetryGraph
-
+from pathlib import Path
 
 # Main application window
 homeWindow = tk.Tk()
 
-homeWindow.title("iRacing Telemetry")
-homeWindow.geometry("1200x800")
-
+homeWindow.title("PineLine Telemetry Analyzer")
+homeWindow.geometry("1600x800")
+iconPath = Path(__file__).resolve().parent / "PineLineIcon.ico"
+homeWindow.iconbitmap(str(iconPath))
 
 # Session and graph state
 session = None
@@ -411,7 +413,7 @@ resetButton.pack(
 incidentListBox = tk.Listbox(
     select_items_container,
     height=20,
-    width=20
+    width=40
 )
 
 
@@ -437,6 +439,11 @@ incidentListBox.pack(
     pady=10
 )
 
+def closeApplication():
+    plt.close("all")
+    homeWindow.destroy()
+    sys.exit(0)
 
 # Start the application
+homeWindow.protocol("WM_DELETE_WINDOW", closeApplication)
 homeWindow.mainloop()
